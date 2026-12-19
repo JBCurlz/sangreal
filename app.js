@@ -47,6 +47,26 @@
     stage.appendChild(btn);
   });
 
+  // Turns "text [link text](https://...) more text" into safe DOM nodes.
+  // Only http and https links are allowed.
+  function renderRich(container, text) {
+    container.textContent = "";
+    var re = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+    var last = 0;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) container.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var a = document.createElement("a");
+      a.textContent = m[1];
+      a.href = m[2];
+      a.target = "_blank";
+      a.rel = "noopener";
+      container.appendChild(a);
+      last = re.lastIndex;
+    }
+    if (last < text.length) container.appendChild(document.createTextNode(text.slice(last)));
+  }
+
   // ---------- Geometry helpers ----------
   function slotSize(ratio) {
     // ratio = height / width of the cover
@@ -90,7 +110,7 @@
     elTitle.textContent = book.title || "";
     elAuthor.textContent = book.author || "";
     elAuthor.hidden = !book.author;
-    elDesc.textContent = book.description || "";
+    renderRich(elDesc, book.description || "");
     elDesc.hidden = !book.description;
     if (book.link) {
       elLink.textContent = "More information";
