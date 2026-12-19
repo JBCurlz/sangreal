@@ -14,7 +14,8 @@ html, body {
 .stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1124 / 1514;
+  height: 0;
+  padding-bottom: 134.69%; /* 1514 / 1124, keeps the artwork's proportions */
   margin: 0 auto;
 }
 
@@ -27,7 +28,8 @@ html, body {
 
 .stage-bg {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   display: block;
@@ -58,17 +60,27 @@ html, body {
 
 /* Hover: a subtle lift, desktop only. Never moves or opens anything. */
 @media (hover: hover) and (pointer: fine) {
-  .cover:hover img,
-  .cover:focus-visible img {
+  .cover:hover img {
     transform: translateY(-4px) scale(1.04);
     box-shadow: 0 10px 22px rgba(0, 0, 0, 0.6), 0 0 14px rgba(255, 220, 140, 0.35);
+  }
+
+  /* Keyboard focus gets the same lift, but mouse clicks do not. */
+  @supports selector(:focus-visible) {
+    .cover:focus-visible img {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.6), 0 0 14px rgba(255, 220, 140, 0.35);
+    }
   }
 }
 
 /* Keyboard focus ring: always visible. */
-.cover:focus-visible {
-  outline: 3px solid #ffd774;
-  outline-offset: 4px;
+/* Only show the ring for keyboard focus. Older browsers without :focus-visible get the ring on any focus. */
+@supports selector(:focus-visible) {
+  .cover:focus-visible { outline: 3px solid #ffd774; outline-offset: 4px; }
+}
+@supports not selector(:focus-visible) {
+  .cover:focus { outline: 3px solid #ffd774; outline-offset: 4px; }
 }
 
 /* While a cover is open, its empty spot on the stage is left clear. */
@@ -79,7 +91,10 @@ html, body {
 /* ---------- Detail view ---------- */
 .focus {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 100;
   background: rgba(8, 6, 14, 0.85);
   overflow-y: auto;
@@ -181,10 +196,19 @@ html, body {
   display: none;
 }
 
-.panel-link a:focus-visible,
-.focus-close:focus-visible {
-  outline: 3px solid #ffd774;
-  outline-offset: 3px;
+@supports selector(:focus-visible) {
+  .panel-link a:focus-visible,
+  .focus-close:focus-visible {
+    outline: 3px solid #ffd774;
+    outline-offset: 3px;
+  }
+}
+@supports not selector(:focus-visible) {
+  .panel-link a:focus,
+  .focus-close:focus {
+    outline: 3px solid #ffd774;
+    outline-offset: 3px;
+  }
 }
 
 /* Visible close button, always on screen (fixed to the viewport). */
