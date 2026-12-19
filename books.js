@@ -2,7 +2,7 @@
 // Edit title, author, description, link, and alt. Add or remove entries freely.
 // position = where the cover sits on the background, in percent of the page
 // (x = left edge, y = top edge, w = width, h = height). Leave these alone unless you move a cover.
-const BOOKS = [
+window.BOOKS = [
   {
     "id": "book-01",
     "title": "Book 01 (placeholder)",
