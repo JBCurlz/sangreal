@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iPhone test</title>
+</head>
+<body style="margin:0;background:#ffffff;font-family:Arial,sans-serif;">
+  <!-- Test 1: plain HTML and CSS. You should see a red box with white text. -->
+  <div style="background:#cc0000;color:#ffffff;padding:20px;font-size:22px;">
+    TEST 1: plain page works
+  </div>
+
+  <!-- Test 2: the background image. You should see the artwork below. -->
+  <p style="margin:10px;font-size:18px;">TEST 2: background image (below)</p>
+  <img src="images/background.jpg" alt="" style="display:block;width:100%;height:auto;">
+
+  <!-- Test 3: JavaScript. This text should turn green if scripts run. -->
+  <p id="js-result" style="margin:10px;font-size:18px;color:#000;">TEST 3: waiting for JavaScript...</p>
+  <script>
+    document.getElementById("js-result").textContent = "TEST 3: JavaScript works";
+    document.getElementById("js-result").style.background = "#00aa00";
+  </script>
+</body>
+</html>
